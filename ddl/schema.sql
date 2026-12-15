@@ -1,4 +1,5 @@
 -- drop the kids first or postgres complains
+DROP TABLE IF EXISTS maintenance CASCADE;
 DROP TABLE IF EXISTS contract CASCADE;
 DROP TABLE IF EXISTS generation_unit CASCADE;
 DROP TABLE IF EXISTS weather_log CASCADE;
@@ -90,4 +91,15 @@ CREATE TABLE contract (
     price_per_kwh DECIMAL(6,4) NOT NULL CHECK (price_per_kwh > 0),
     FOREIGN KEY (customer_id) REFERENCES customer(customer_id),
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id)
+);
+
+CREATE TABLE maintenance (
+    maintenance_id SERIAL PRIMARY KEY,
+    unit_id        INT NOT NULL,
+    maint_type     VARCHAR(20),
+    start_date     DATE NOT NULL,
+    -- empty end_date = still being fixed
+    end_date       DATE,
+    cost           DECIMAL(10,2) DEFAULT 0 CHECK (cost >= 0),
+    FOREIGN KEY (unit_id) REFERENCES generation_unit(unit_id)
 );
