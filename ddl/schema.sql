@@ -1,4 +1,5 @@
 -- drop the kids first or postgres complains
+DROP TABLE IF EXISTS generation_unit CASCADE;
 DROP TABLE IF EXISTS weather_log CASCADE;
 DROP TABLE IF EXISTS production_log CASCADE;
 DROP TABLE IF EXISTS employee CASCADE;
@@ -65,4 +66,15 @@ CREATE TABLE weather_log (
     -- same deal as production_log
     PRIMARY KEY (plant_id, record_date),
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id) ON DELETE CASCADE
+);
+
+CREATE TABLE generation_unit (
+    unit_id      SERIAL PRIMARY KEY,
+    plant_id     INT NOT NULL,
+    serial_no    VARCHAR(30) NOT NULL UNIQUE,
+    unit_type    VARCHAR(20),
+    rated_kw     DECIMAL(8,2) NOT NULL CHECK (rated_kw > 0),
+    install_date DATE,
+    status       VARCHAR(20) DEFAULT 'operational',
+    FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id)
 );
