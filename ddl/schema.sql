@@ -1,4 +1,5 @@
 -- drop the kids first or postgres complains
+DROP TABLE IF EXISTS production_log CASCADE;
 DROP TABLE IF EXISTS employee CASCADE;
 DROP TABLE IF EXISTS power_plant CASCADE;
 DROP TABLE IF EXISTS customer CASCADE;
@@ -42,4 +43,14 @@ CREATE TABLE employee (
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id),
     -- points back at employee, boss has no supervisor so its null
     FOREIGN KEY (supervisor_id) REFERENCES employee(employee_id)
+);
+
+CREATE TABLE production_log (
+    plant_id        INT NOT NULL,
+    log_date        DATE NOT NULL,
+    kwh_produced    DECIMAL(12,2) NOT NULL CHECK (kwh_produced >= 0),
+    operating_hours DECIMAL(4,2) CHECK (operating_hours BETWEEN 0 AND 24),
+    -- cant exist without a plant, one row per plant per day
+    PRIMARY KEY (plant_id, log_date),
+    FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id) ON DELETE CASCADE
 );
