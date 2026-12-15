@@ -57,3 +57,13 @@ CREATE TABLE production_log (
     PRIMARY KEY (plant_id, log_date),
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id) ON DELETE CASCADE
 );
+
+CREATE TABLE weather_log (
+    plant_id         INT NOT NULL,
+    record_date      DATE NOT NULL,
+    wind_speed_ms    DECIMAL(5,2),
+    solar_irradiance DECIMAL(7,2),
+    avg_temp_c       DECIMAL(4,1),
+    PRIMARY KEY (plant_id, record_date),
+    FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id) ON DELETE CASCADE
+);
