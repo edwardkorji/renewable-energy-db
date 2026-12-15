@@ -108,3 +108,14 @@ CREATE TABLE performs (
     FOREIGN KEY (employee_id) REFERENCES employee(employee_id),
     FOREIGN KEY (maintenance_id) REFERENCES maintenance(maintenance_id)
 );
+
+CREATE TABLE invoice (
+    invoice_id  SERIAL PRIMARY KEY,
+    contract_id INT NOT NULL,
+    issue_date  DATE NOT NULL DEFAULT CURRENT_DATE,
+    due_date    DATE NOT NULL,
+    paid_date   DATE,
+    kwh_billed  DECIMAL(12,2) NOT NULL CHECK (kwh_billed >= 0),
+    amount      DECIMAL(12,2) NOT NULL CHECK (amount >= 0),
+    FOREIGN KEY (contract_id) REFERENCES contract(contract_id)
+);
