@@ -48,3 +48,12 @@ CREATE TABLE employee (
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id),
     FOREIGN KEY (supervisor_id) REFERENCES employee(employee_id)
 );
+
+CREATE TABLE production_log (
+    plant_id        INT NOT NULL,
+    log_date        DATE NOT NULL,
+    kwh_produced    DECIMAL(12,2) NOT NULL CHECK (kwh_produced >= 0),
+    operating_hours DECIMAL(4,2) CHECK (operating_hours BETWEEN 0 AND 24),
+    PRIMARY KEY (plant_id, log_date),
+    FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id) ON DELETE CASCADE
+);
