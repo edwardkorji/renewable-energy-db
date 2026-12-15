@@ -1,4 +1,5 @@
 -- drop the kids first or postgres complains
+DROP TABLE IF EXISTS invoice CASCADE;
 DROP TABLE IF EXISTS performs CASCADE;
 DROP TABLE IF EXISTS maintenance CASCADE;
 DROP TABLE IF EXISTS contract CASCADE;
@@ -113,4 +114,16 @@ CREATE TABLE performs (
     PRIMARY KEY (employee_id, maintenance_id),
     FOREIGN KEY (employee_id) REFERENCES employee(employee_id),
     FOREIGN KEY (maintenance_id) REFERENCES maintenance(maintenance_id)
+);
+
+CREATE TABLE invoice (
+    invoice_id  SERIAL PRIMARY KEY,
+    contract_id INT NOT NULL,
+    issue_date  DATE NOT NULL DEFAULT CURRENT_DATE,
+    due_date    DATE NOT NULL,
+    -- empty paid_date = not paid yet
+    paid_date   DATE,
+    kwh_billed  DECIMAL(12,2) NOT NULL CHECK (kwh_billed >= 0),
+    amount      DECIMAL(12,2) NOT NULL CHECK (amount >= 0),
+    FOREIGN KEY (contract_id) REFERENCES contract(contract_id)
 );
