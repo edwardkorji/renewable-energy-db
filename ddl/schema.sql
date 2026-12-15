@@ -1,4 +1,5 @@
 -- drop the kids first or postgres complains
+DROP TABLE IF EXISTS weather_log CASCADE;
 DROP TABLE IF EXISTS production_log CASCADE;
 DROP TABLE IF EXISTS employee CASCADE;
 DROP TABLE IF EXISTS power_plant CASCADE;
@@ -52,5 +53,16 @@ CREATE TABLE production_log (
     operating_hours DECIMAL(4,2) CHECK (operating_hours BETWEEN 0 AND 24),
     -- cant exist without a plant, one row per plant per day
     PRIMARY KEY (plant_id, log_date),
+    FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id) ON DELETE CASCADE
+);
+
+CREATE TABLE weather_log (
+    plant_id         INT NOT NULL,
+    record_date      DATE NOT NULL,
+    wind_speed_ms    DECIMAL(5,2),
+    solar_irradiance DECIMAL(7,2),
+    avg_temp_c       DECIMAL(4,1),
+    -- same deal as production_log
+    PRIMARY KEY (plant_id, record_date),
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id) ON DELETE CASCADE
 );
