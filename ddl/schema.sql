@@ -1,4 +1,3 @@
--- drop the kids first or postgres complains
 DROP TABLE IF EXISTS invoice CASCADE;
 DROP TABLE IF EXISTS performs CASCADE;
 DROP TABLE IF EXISTS maintenance CASCADE;
@@ -47,7 +46,6 @@ CREATE TABLE employee (
     plant_id      INT NOT NULL,
     supervisor_id INT,
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id),
-    -- points back at employee, boss has no supervisor so its null
     FOREIGN KEY (supervisor_id) REFERENCES employee(employee_id)
 );
 
@@ -56,7 +54,6 @@ CREATE TABLE production_log (
     log_date        DATE NOT NULL,
     kwh_produced    DECIMAL(12,2) NOT NULL CHECK (kwh_produced >= 0),
     operating_hours DECIMAL(4,2) CHECK (operating_hours BETWEEN 0 AND 24),
-    -- cant exist without a plant, one row per plant per day
     PRIMARY KEY (plant_id, log_date),
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id) ON DELETE CASCADE
 );
@@ -67,7 +64,6 @@ CREATE TABLE weather_log (
     wind_speed_ms    DECIMAL(5,2),
     solar_irradiance DECIMAL(7,2),
     avg_temp_c       DECIMAL(4,1),
-    -- same deal as production_log
     PRIMARY KEY (plant_id, record_date),
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id) ON DELETE CASCADE
 );
@@ -88,7 +84,6 @@ CREATE TABLE contract (
     customer_id   INT NOT NULL,
     plant_id      INT NOT NULL,
     start_date    DATE NOT NULL,
-    -- no end date yet if its still running
     end_date      DATE,
     price_per_kwh DECIMAL(6,4) NOT NULL CHECK (price_per_kwh > 0),
     FOREIGN KEY (customer_id) REFERENCES customer(customer_id),
@@ -100,7 +95,6 @@ CREATE TABLE maintenance (
     unit_id        INT NOT NULL,
     maint_type     VARCHAR(20),
     start_date     DATE NOT NULL,
-    -- empty end_date = still being fixed
     end_date       DATE,
     cost           DECIMAL(10,2) DEFAULT 0 CHECK (cost >= 0),
     FOREIGN KEY (unit_id) REFERENCES generation_unit(unit_id)
@@ -110,7 +104,6 @@ CREATE TABLE performs (
     employee_id    INT NOT NULL,
     maintenance_id INT NOT NULL,
     hours_worked   DECIMAL(5,2) CHECK (hours_worked > 0),
-    -- links employees to jobs, hours go here since its per person per job
     PRIMARY KEY (employee_id, maintenance_id),
     FOREIGN KEY (employee_id) REFERENCES employee(employee_id),
     FOREIGN KEY (maintenance_id) REFERENCES maintenance(maintenance_id)
@@ -121,7 +114,6 @@ CREATE TABLE invoice (
     contract_id INT NOT NULL,
     issue_date  DATE NOT NULL DEFAULT CURRENT_DATE,
     due_date    DATE NOT NULL,
-    -- empty paid_date = not paid yet
     paid_date   DATE,
     kwh_billed  DECIMAL(12,2) NOT NULL CHECK (kwh_billed >= 0),
     amount      DECIMAL(12,2) NOT NULL CHECK (amount >= 0),
