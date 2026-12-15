@@ -78,3 +78,14 @@ CREATE TABLE generation_unit (
     status       VARCHAR(20) DEFAULT 'operational',
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id)
 );
+
+CREATE TABLE contract (
+    contract_id   SERIAL PRIMARY KEY,
+    customer_id   INT NOT NULL,
+    plant_id      INT NOT NULL,
+    start_date    DATE NOT NULL,
+    end_date      DATE,
+    price_per_kwh DECIMAL(6,4) NOT NULL CHECK (price_per_kwh > 0),
+    FOREIGN KEY (customer_id) REFERENCES customer(customer_id),
+    FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id)
+);
