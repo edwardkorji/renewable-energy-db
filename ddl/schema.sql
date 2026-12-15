@@ -89,3 +89,13 @@ CREATE TABLE contract (
     FOREIGN KEY (customer_id) REFERENCES customer(customer_id),
     FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id)
 );
+
+CREATE TABLE maintenance (
+    maintenance_id SERIAL PRIMARY KEY,
+    unit_id        INT NOT NULL,
+    maint_type     VARCHAR(20),
+    start_date     DATE NOT NULL,
+    end_date       DATE,
+    cost           DECIMAL(10,2) DEFAULT 0 CHECK (cost >= 0),
+    FOREIGN KEY (unit_id) REFERENCES generation_unit(unit_id)
+);
