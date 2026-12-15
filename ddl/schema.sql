@@ -35,3 +35,16 @@ CREATE TABLE power_plant (
     type_id         INT NOT NULL,
     FOREIGN KEY (type_id) REFERENCES energy_type(type_id)
 );
+
+CREATE TABLE employee (
+    employee_id   SERIAL PRIMARY KEY,
+    first_name    VARCHAR(40) NOT NULL,
+    last_name     VARCHAR(40) NOT NULL,
+    position      VARCHAR(30),
+    hire_date     DATE DEFAULT CURRENT_DATE,
+    salary        DECIMAL(10,2) CHECK (salary > 0),
+    plant_id      INT NOT NULL,
+    supervisor_id INT,
+    FOREIGN KEY (plant_id) REFERENCES power_plant(plant_id),
+    FOREIGN KEY (supervisor_id) REFERENCES employee(employee_id)
+);
