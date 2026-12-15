@@ -1,4 +1,5 @@
 -- drop the kids first or postgres complains
+DROP TABLE IF EXISTS performs CASCADE;
 DROP TABLE IF EXISTS maintenance CASCADE;
 DROP TABLE IF EXISTS contract CASCADE;
 DROP TABLE IF EXISTS generation_unit CASCADE;
@@ -102,4 +103,14 @@ CREATE TABLE maintenance (
     end_date       DATE,
     cost           DECIMAL(10,2) DEFAULT 0 CHECK (cost >= 0),
     FOREIGN KEY (unit_id) REFERENCES generation_unit(unit_id)
+);
+
+CREATE TABLE performs (
+    employee_id    INT NOT NULL,
+    maintenance_id INT NOT NULL,
+    hours_worked   DECIMAL(5,2) CHECK (hours_worked > 0),
+    -- links employees to jobs, hours go here since its per person per job
+    PRIMARY KEY (employee_id, maintenance_id),
+    FOREIGN KEY (employee_id) REFERENCES employee(employee_id),
+    FOREIGN KEY (maintenance_id) REFERENCES maintenance(maintenance_id)
 );
