@@ -99,3 +99,12 @@ CREATE TABLE maintenance (
     cost           DECIMAL(10,2) DEFAULT 0 CHECK (cost >= 0),
     FOREIGN KEY (unit_id) REFERENCES generation_unit(unit_id)
 );
+
+CREATE TABLE performs (
+    employee_id    INT NOT NULL,
+    maintenance_id INT NOT NULL,
+    hours_worked   DECIMAL(5,2) CHECK (hours_worked > 0),
+    PRIMARY KEY (employee_id, maintenance_id),
+    FOREIGN KEY (employee_id) REFERENCES employee(employee_id),
+    FOREIGN KEY (maintenance_id) REFERENCES maintenance(maintenance_id)
+);
