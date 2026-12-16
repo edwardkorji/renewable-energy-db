@@ -67,44 +67,44 @@ VALUES
 (2, 'Mehmet Demir', 'Technician', '2024-03-20', 30000.00),
 (3, 'Ayse Kaya', 'Engineer', '2025-01-15', 40000.00);
 
--- -- 8. CONTRACT
--- INSERT INTO contract
--- (contract_id, customer_id, plant_id,
---  start_date, end_date, price_per_kwh)
--- VALUES
--- (1, 1, 1, '2026-01-01', '2026-12-31', 0.1500),
--- (2, 2, 2, '2026-01-01', '2027-12-31', 0.1800),
--- (3, 3, 1, '2026-02-01', '2027-01-31', 0.1600);
+-- 8. CONTRACT
+INSERT INTO contract
+(contract_id, customer_id, plant_id,
+ start_date, end_date, price_per_kwh)
+VALUES
+(1, 1, 1, '2026-01-01', '2026-12-31', 0.1500),
+(2, 2, 2, '2026-01-01', '2027-12-31', 0.1800),
+(3, 3, 1, '2026-02-01', '2027-01-31', 0.1600);
 
--- -- 9. INVOICE
--- INSERT INTO invoice
--- (invoice_id, contract_id, issue_date,
---  period_start, period_end, kwh_consumed,
---  amount, paid_status)
--- VALUES
--- (1, 1, '2026-02-01', '2026-01-01',
---  '2026-01-31', 25000.00, 3750.00, 'paid'),
--- (2, 2, '2026-02-01', '2026-01-01',
---  '2026-01-31', 35000.00, 6300.00, 'pending'),
--- (3, 3, '2026-03-01', '2026-02-01',
---  '2026-02-28', 20000.00, 3200.00, 'overdue');
+-- 9. INVOICE
+INSERT INTO invoice
+(invoice_id, contract_id, issue_date,
+ period_start, period_end, kwh_consumed,
+ amount, paid_status)
+VALUES
+(1, 1, '2026-02-01', '2026-01-01',
+ '2026-01-31', 25000.00, 3750.00, 'paid'),
+(2, 2, '2026-02-01', '2026-01-01',
+ '2026-01-31', 35000.00, 6300.00, 'pending'),
+(3, 3, '2026-03-01', '2026-02-01',
+ '2026-02-28', 20000.00, 3200.00, 'overdue');
 
--- -- 10. PLANT_ASSIGNMENT
--- INSERT INTO plant_assignment
--- (assignment_id, employee_id, plant_id, assigned_date)
--- VALUES
--- (1, 1, 1, '2026-01-01'),
--- (2, 2, 1, '2026-01-05'),
--- (3, 3, 2, '2026-01-10');
+-- 10. PLANT_ASSIGNMENT
+INSERT INTO plant_assignment
+(assignment_id, employee_id, plant_id, assigned_date)
+VALUES
+(1, 1, 1, '2026-01-01'),
+(2, 2, 1, '2026-01-05'),
+(3, 3, 2, '2026-01-10');
 
--- -- 11. MAINTENANCE
--- INSERT INTO maintenance
--- (maintenance_id, equipment_id, employee_id,
---  maintenance_date, maintenance_type, cost, description)
--- VALUES
--- (1, 1, 2, '2026-02-01',
---  'preventive', 1500.00, 'Regular solar panel inspection'),
--- (2, 2, 3, '2026-02-05',
---  'corrective', 3000.00, 'Wind turbine repair'),
--- (3, 1, 2, '2026-03-01',
---  'inspection', 500.00, 'Equipment safety inspection');
+-- 11. MAINTENANCE
+INSERT INTO maintenance
+(maintenance_id, equipment_id, employee_id,
+ maintenance_date, maintenance_type, cost, description)
+VALUES
+(1, 1, 2, '2026-02-01',
+ 'preventive', 1500.00, 'Regular solar panel inspection'),
+(2, 2, 3, '2026-02-05',
+ 'corrective', 3000.00, 'Wind turbine repair'),
+(3, 1, 2, '2026-03-01',
+ 'inspection', 500.00, 'Equipment safety inspection');
