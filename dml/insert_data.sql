@@ -20,25 +20,25 @@ VALUES
 (2, 'wind', 'Energy generated from wind'),
 (3, 'hydro', 'Energy generated from water');
 
--- -- 3. POWER_PLANT
--- INSERT INTO power_plant
--- (plant_id, site_id, source_id, name,
---  capacity_mw, commissioned_date, status)
--- VALUES
--- (1, 1, 1, 'Istanbul Solar Plant',
---  100.00, '2022-05-10', 'operational'),
--- (2, 2, 2, 'Izmir Wind Plant',
---  150.00, '2023-03-15', 'operational');
+-- 3. POWER_PLANT
+INSERT INTO power_plant
+(plant_id, site_id, source_id, name,
+ capacity_mw, commissioned_date, status)
+VALUES
+(1, 1, 1, 'Istanbul Solar Plant',
+ 100.00, '2022-05-10', 'operational'),
+(2, 2, 2, 'Izmir Wind Plant',
+ 150.00, '2023-03-15', 'operational');
 
--- -- 4. EQUIPMENT
--- INSERT INTO equipment
--- (equipment_id, plant_id, equipment_type,
---  model, install_date, status)
--- VALUES
--- (1, 1, 'Solar Panel', 'Solar-X100',
---  '2022-06-01', 'operational'),
--- (2, 2, 'Wind Turbine', 'Wind-T200',
---  '2023-04-01', 'operational');
+-- 4. EQUIPMENT
+INSERT INTO equipment
+(equipment_id, plant_id, equipment_type,
+ model, install_date, status)
+VALUES
+(1, 1, 'Solar Panel', 'Solar-X100',
+ '2022-06-01', 'operational'),
+(2, 2, 'Wind Turbine', 'Wind-T200',
+ '2023-04-01', 'operational');
 
 -- -- 5. ENERGY_PRODUCTION
 -- INSERT INTO energy_production
