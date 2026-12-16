@@ -12,13 +12,13 @@ VALUES
 (2, 'Wind Site Izmir', 'Aegean',
  'Izmir, Turkey', 38.423700, 27.142800);
 
--- -- 2. ENERGY_SOURCE
--- INSERT INTO energy_source
--- (source_id, name, description)
--- VALUES
--- (1, 'solar', 'Energy generated from sunlight'),
--- (2, 'wind', 'Energy generated from wind'),
--- (3, 'hydro', 'Energy generated from water');
+-- 2. ENERGY_SOURCE
+INSERT INTO energy_source
+(source_id, name, description)
+VALUES
+(1, 'solar', 'Energy generated from sunlight'),
+(2, 'wind', 'Energy generated from wind'),
+(3, 'hydro', 'Energy generated from water');
 
 -- -- 3. POWER_PLANT
 -- INSERT INTO power_plant
