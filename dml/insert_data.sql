@@ -40,32 +40,32 @@ VALUES
 (2, 2, 'Wind Turbine', 'Wind-T200',
  '2023-04-01', 'operational');
 
--- -- 5. ENERGY_PRODUCTION
--- INSERT INTO energy_production
--- (production_id, plant_id, reading_time, kwh_generated)
--- VALUES
--- (1, 1, '2026-01-01 08:00:00', 25000.00),
--- (2, 1, '2026-01-02 08:00:00', 27000.00),
--- (3, 2, '2026-01-01 08:00:00', 35000.00);
+-- 5. ENERGY_PRODUCTION
+INSERT INTO energy_production
+(production_id, plant_id, reading_time, kwh_generated)
+VALUES
+(1, 1, '2026-01-01 08:00:00', 25000.00),
+(2, 1, '2026-01-02 08:00:00', 27000.00),
+(3, 2, '2026-01-01 08:00:00', 35000.00);
 
--- -- 6. CUSTOMER
--- INSERT INTO customer
--- (customer_id, name, customer_type, email, phone, city)
--- VALUES
--- (1, 'John Smith', 'residential',
---  'john@email.com', '5551234567', 'Istanbul'),
--- (2, 'ABC Company', 'commercial',
---  'abc@email.com', '5559876543', 'Ankara'),
--- (3, 'XYZ Industries', 'industrial',
---  'xyz@email.com', '5551112222', 'Izmir');
+-- 6. CUSTOMER
+INSERT INTO customer
+(customer_id, name, customer_type, email, phone, city)
+VALUES
+(1, 'John Smith', 'residential',
+ 'john@email.com', '5551234567', 'Istanbul'),
+(2, 'ABC Company', 'commercial',
+ 'abc@email.com', '5559876543', 'Ankara'),
+(3, 'XYZ Industries', 'industrial',
+ 'xyz@email.com', '5551112222', 'Izmir');
 
--- -- 7. EMPLOYEE
--- INSERT INTO employee
--- (employee_id, full_name, role, hire_date, salary)
--- VALUES
--- (1, 'Ali Yilmaz', 'Manager', '2024-01-10', 50000.00),
--- (2, 'Mehmet Demir', 'Technician', '2024-03-20', 30000.00),
--- (3, 'Ayse Kaya', 'Engineer', '2025-01-15', 40000.00);
+-- 7. EMPLOYEE
+INSERT INTO employee
+(employee_id, full_name, role, hire_date, salary)
+VALUES
+(1, 'Ali Yilmaz', 'Manager', '2024-01-10', 50000.00),
+(2, 'Mehmet Demir', 'Technician', '2024-03-20', 30000.00),
+(3, 'Ayse Kaya', 'Engineer', '2025-01-15', 40000.00);
 
 -- -- 8. CONTRACT
 -- INSERT INTO contract
