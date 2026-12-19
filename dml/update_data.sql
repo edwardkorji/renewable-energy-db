@@ -1,63 +1,85 @@
 
--- ============================================
--- RENEWABLE ENERGY MANAGEMENT SYSTEM
--- ============================================
+-- =========================================
+-- UPDATE DATA
+-- 15 UPDATE queries
+-- =========================================
 
--- 1. Update SITE
-UPDATE site
-SET region = 'Central Anatolia',
-    address = 'Ankara, Turkey'
-WHERE site_id = 1;
+-- 1. Update the CO2 savings value for Solar energy.
+UPDATE energy_type
+SET co2_saved_kg_per_mwh = 460.00
+WHERE type_name = 'Solar';
 
--- 2. Update ENERGY_SOURCE
-UPDATE energy_source
-SET description = 'Electricity generated using solar panels'
-WHERE source_id = 1;
-
--- 3. Update POWER_PLANT
-UPDATE power_plant
-SET capacity_mw = 120.00
-WHERE plant_id = 1;
-
--- 4. Update EQUIPMENT
-UPDATE equipment
-SET status = 'faulty'
-WHERE equipment_id = 1;
-
--- 5. Update ENERGY_PRODUCTION
-UPDATE energy_production
-SET kwh_generated = 30000.00
-WHERE production_id = 1;
-
--- 6. Update CUSTOMER
+-- 2. Change the city of Hotel Aphrodite.
 UPDATE customer
-SET email = 'newemail@email.com',
-    phone = '5550001111'
-WHERE customer_id = 1;
+SET city = 'Limassol'
+WHERE customer_id = 2;
 
--- 7. Update CONTRACT
+-- 3. Increase the capacity of Sunfield Beta.
+UPDATE power_plant
+SET capacity_mw = 15.00
+WHERE plant_id = 2;
+
+-- 4. Change Windridge East's status to active.
+UPDATE power_plant
+SET status = 'active'
+WHERE plant_id = 4;
+
+-- 5. Increase Elena Georgiou's salary.
+UPDATE employee
+SET salary = 6500.00
+WHERE employee_id = 2;
+
+-- 6. Change Ali Demir's position to Senior Technician.
+UPDATE employee
+SET position = 'Senior Technician'
+WHERE employee_id = 5;
+
+-- 7. Correct the production value for Sunfield Alpha.
+UPDATE production_log
+SET kwh_produced = 115000.00
+WHERE plant_id = 1
+  AND log_date = '2026-11-15';
+
+-- 8. Update the average temperature for Sunfield Alpha.
+UPDATE weather_log
+SET avg_temp_c = 14.0
+WHERE plant_id = 1
+  AND record_date = '2026-11-15';
+
+-- 9. Mark solar unit SP-A-002 as operational.
+UPDATE generation_unit
+SET status = 'operational'
+WHERE serial_no = 'SP-A-002';
+
+-- 10. Update the rated power of wind turbine WT-N-002.
+UPDATE generation_unit
+SET rated_kw = 4500.00
+WHERE serial_no = 'WT-N-002';
+
+-- 11. Increase the price of the contract for Hotel Aphrodite.
 UPDATE contract
-SET price_per_kwh = 0.2000
-WHERE contract_id = 1;
+SET price_per_kwh = 0.1350
+WHERE contract_id = 2;
 
--- 8. Update INVOICE
+-- 12. Complete maintenance record number 7.
+UPDATE maintenance
+SET end_date = '2026-12-15',
+    cost = 5800.00
+WHERE maintenance_id = 7;
+
+-- 13. Correct the hours worked by employee 5 on maintenance 1.
+UPDATE performs
+SET hours_worked = 16.00
+WHERE employee_id = 5
+  AND maintenance_id = 1;
+
+-- 14. Mark invoice number 2 as paid.
 UPDATE invoice
-SET paid_status = 'paid'
+SET paid_date = '2026-12-10'
 WHERE invoice_id = 2;
 
--- 9. Update EMPLOYEE
-UPDATE employee
-SET salary = 55000.00
-WHERE employee_id = 1;
-
--- 10. Update PLANT_ASSIGNMENT
-UPDATE plant_assignment
-SET assigned_date = '2026-02-01'
-WHERE assignment_id = 1;
-
--- 11. Update MAINTENANCE
-UPDATE maintenance
-SET cost = 1800.00,
-    description = 'Completed regular inspection'
-WHERE maintenance_id = 1;
-
+-- 15. Update the operating hours of Coastal Breeze.
+UPDATE production_log
+SET operating_hours = 21.00
+WHERE plant_id = 6
+  AND log_date = '2026-11-15';
