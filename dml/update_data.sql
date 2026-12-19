@@ -83,3 +83,5 @@ UPDATE production_log
 SET operating_hours = 21.00
 WHERE plant_id = 6
   AND log_date = '2026-11-15';
+
+  
