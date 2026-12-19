@@ -1,4 +1,4 @@
--- Sample data for the Renewable Energy Management System (matches ddl/schema.sql).
+-- Sample data for the Renewable Energy Management System.
 -- Only plain INSERT ... VALUES is used. Tables are filled parent -> child so every FK already exists.
 -- IDs are SERIAL, so they are not written: rows get id 1, 2, 3 ... in the order below.
 -- energy_type: 1 = Solar, 2 = Wind, 3 = Hydro
