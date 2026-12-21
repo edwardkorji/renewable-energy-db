@@ -14,6 +14,7 @@ A relational database for managing renewable energy plants, their generation uni
 | Edward  | 22214087 | relational schema and repository structure |
 | Alikhan | 22405883 | SQL queries with comments, Supabase Screenshots and result explanation |
 | Sina    | 22111581 | DML Statements |
+
 Each member's contribution is also listed in the final report.
 
 ## Database
