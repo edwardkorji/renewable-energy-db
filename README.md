@@ -7,13 +7,13 @@ A relational database for managing renewable energy plants, their generation uni
 
 ## Team
 
-| Member | GitHub | Role |
+| Member | Student number | Role |
 | --- | --- | --- |
-| _name_ | _username_ | ERD and relational model |
-| _name_ | _username_ | Supabase setup and DDL |
-| _name_ | _username_ | DML: inserts, updates, deletes |
-| _name_ | _username_ | Queries (15 or more) |
-
+| Astley | 22408194 | ERD, Supabase and repo setup |
+| Jelissa | 22308655 | SQL queries with comments, supabase screenshots and result explanation and report |
+| Edward  | 22214087 | relational schema and repository structure |
+| Alikhan | 22405883 | SQL queries with comments, Supabase Screenshots and result explanation |
+| Sina    | 22111581 | DML Statements |
 Each member's contribution is also listed in the final report.
 
 ## Database
